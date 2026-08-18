@@ -1,0 +1,47 @@
+﻿@model IEnumerable<AuthenticationPCCCrud.Models.AuditLog>
+
+@{
+    ViewData["Title"] = "Audit Logs";
+}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        <i class="bi bi-clock-history"></i>
+        Audit Logs
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Module</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var log in Model)
+                {
+                    <tr>
+                        <td>@log.UserName</td>
+                        <td>@log.Action</td>
+                        <td>@log.Module</td>
+                        <td>@log.Description</td>
+                        <td>@log.CreatedDate.ToString("dd-MM-yyyy HH:mm")</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

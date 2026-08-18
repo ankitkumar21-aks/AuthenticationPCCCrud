@@ -1,0 +1,236 @@
+﻿@model AuthenticationPCCCrud.Models.DashboardView
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- Dashboard Body -->
+<section class="dashboard-content">
+
+    <!-- Heading -->
+    <div class="page-heading">
+
+        <div>
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Welcome back! Here's what's happening with your platform.
+            </p>
+        </div>
+
+        <div class="breadcrumb">
+
+            <i class="bi bi-house"></i>
+
+            <span>/</span>
+
+            <span>Dashboard</span>
+
+        </div>
+
+    </div>
+
+    <!-- Carousel -->
+    <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+        <!-- Indicators/dots -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+        </div>
+
+        <!-- The slideshow/carousel -->
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAizpXu5isGHxmIyqOi87UeOXRietZTFfFgo0IZnLhc_r7G9LxK0pxcoY&s=10" alt="Los Angeles" class="d-block" style="width:100%">
+            </div>
+            <div class="carousel-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs-WZJwn_jxw7kW-5UhRgexOZ87wMrpQn3ASQpjzqJwb56Sq7MZKZmIdg&s=10" alt="Chicago" class="d-block" style="width:100%">
+            </div>
+            <div class="carousel-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwasZG6vaXR8MrbPAjDEB6Uj_YjT9rwu-__FDTLyUHC76ln3VjF9X5mnRX&s=10" alt="New York" class="d-block" style="width:100%">
+            </div>
+        </div>
+
+        <!-- Left and right controls/icons -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+    <!-- Dashboard Cards -->
+    <div class="dashboard-cards">
+
+        <!-- Courses -->
+        <div class="dashboard-card course-card">
+
+            <div class="card-top">
+
+                <div class="card-icon">
+                    <i class="bi bi-book"></i>
+                </div>
+
+                <div class="card-info">
+
+                    <span>Courses</span>
+
+                    <h2>
+                        @Model.CourseCount
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <a asp-controller="Courses"
+               asp-action="Index"
+               class="manage-btn">
+
+                @if (Context.Session.GetString("RoleName") == "Admin")
+                {
+                    <span>Manage Courses</span>
+                }
+                else
+                {
+                    <span>Courses</span>
+                }
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- Categories -->
+        <div class="dashboard-card category-card">
+
+            <div class="card-top">
+
+                <div class="card-icon">
+                    <i class="bi bi-tag"></i>
+                </div>
+
+                <div class="card-info">
+
+                    <span>Categories</span>
+
+                    <h2>
+                        @Model.CategoryCount
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <a asp-controller="Categories"
+               asp-action="Index"
+               class="manage-btn">
+
+                @if (Context.Session.GetString("RoleName") == "Admin")
+                {
+                    <span>Manage Categories</span>
+                }
+                else
+                {
+                    <span>Categories</span>
+                }
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- Products -->
+        <div class="dashboard-card product-card">
+
+            <div class="card-top">
+
+                <div class="card-icon">
+                    <i class="bi bi-box"></i>
+                </div>
+
+                <div class="card-info">
+
+                    <span>Products</span>
+
+                    <h2>
+                        @Model.ProductCount
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="manage-btn">
+
+                @if (Context.Session.GetString("RoleName") == "Admin")
+                {
+                    <span>Manage Products</span>
+                }
+                else
+                {
+                    <span>Products</span>
+                }
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- Users -->
+        <div class="dashboard-card user-card">
+
+            <div class="card-top">
+
+                <div class="card-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div class="card-info">
+
+                    <span>Users</span>
+
+                    <h2>
+                        @Model.UserCount
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <a asp-controller="Users"
+               asp-action="Index"
+               class="manage-btn">
+
+                @if (Context.Session.GetString("RoleName") == "Admin")
+                {
+                    <span>Manage Users</span>
+                }
+                else
+                {
+                    <span>Not Accessible</span>
+                }
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

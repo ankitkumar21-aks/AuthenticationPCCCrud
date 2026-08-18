@@ -1,0 +1,127 @@
+﻿@model AuthenticationPCCCrud.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <!-- Header -->
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-info-circle"></i>
+                Category Details
+            </h4>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+
+            <!-- Category ID -->
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">
+                    Category ID
+                </div>
+
+                <div class="col-md-9">
+                    @Model.CategoryId
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- Category Name -->
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">
+                    Category Name
+                </div>
+
+                <div class="col-md-9">
+                    @Model.CategoryName
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- Description -->
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">
+                    Description
+                </div>
+
+                <div class="col-md-9">
+                    @Model.Description
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- Status -->
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">
+                    Status
+                </div>
+
+                <div class="col-md-9">
+
+                    @if (Model.Status)
+                    {
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            Inactive
+                        </span>
+                    }
+
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- Created Date -->
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">
+                    Created Date
+                </div>
+
+                <div class="col-md-9">
+                    @Model.CreatedDate.ToString("dd-MM-yyyy")
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-4">
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back
+
+                </a>
+
+                @if (Context.Session.GetString("RoleName") == "Admin")
+                {
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.CategoryId"
+                       class="btn btn-warning">
+
+                        <i class="bi bi-pencil"></i>
+                        Edit
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
